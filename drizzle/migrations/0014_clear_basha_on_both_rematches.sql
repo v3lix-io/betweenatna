@@ -1,0 +1,1 @@
+CREATE OR REPLACE FUNCTION public.clear_room_cheat_on_restart() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.phase IN ('waiting','ready') AND OLD.phase NOT IN ('waiting','ready') THEN DELETE FROM public.room_cheats WHERE room_id=NEW.id; END IF; RETURN NEW; END $$;

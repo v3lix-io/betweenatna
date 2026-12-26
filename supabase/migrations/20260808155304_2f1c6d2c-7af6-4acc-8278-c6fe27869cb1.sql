@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.cleanup_old_game_rooms() FROM PUBLIC; REVOKE EXECUTE ON FUNCTION public.cleanup_old_game_rooms() FROM authenticated; REVOKE EXECUTE ON FUNCTION public.cleanup_old_game_rooms() FROM anon; GRANT EXECUTE ON FUNCTION public.cleanup_old_game_rooms() TO service_role; GRANT EXECUTE ON FUNCTION public.cleanup_old_game_rooms() TO postgres;

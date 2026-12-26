@@ -1,0 +1,118 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794451477758,
+      "tag": "0000_tighten_game_rls",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794530538564,
+      "tag": "0001_secret_judge_tips",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794711017482,
+      "tag": "0002_tighten_game_reactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795187564243,
+      "tag": "0003_add_total_rounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795187670830,
+      "tag": "0004_secret_tips_used_round",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795486246544,
+      "tag": "0005_maintenance_control",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795486508344,
+      "tag": "0006_restrict_maintenance_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795784398903,
+      "tag": "0007_create_room_confessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795824567376,
+      "tag": "0008_one_confession_callback_per_round",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796182820879,
+      "tag": "0009_persistent_pair_notebook",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796282237365,
+      "tag": "0010_pair_memory_integration_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796561000788,
+      "tag": "0011_add_ai_provider_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797265080595,
+      "tag": "0012_objection_per_round",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797665416433,
+      "tag": "0013_private_basha_and_serial_appeals",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797665449557,
+      "tag": "0014_clear_basha_on_both_rematches",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797665650873,
+      "tag": "0015_fence_appeal_retries_and_completion",
+      "breakpoints": true
+    }
+  ]
+}

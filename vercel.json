@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/__l5e/:path*", "destination": "https://betweenatna.lovable.app/__l5e/:path*" },
+    { "source": "/((?!assets/|__l5e/|favicon\\.png|apple-touch-icon\\.png|icon-512\\.png|manifest\\.webmanifest|robots\\.txt|og-image\\.jpg).*)", "destination": "/index.html" }
+  ]
+}

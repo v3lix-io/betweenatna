@@ -1,0 +1,2 @@
+ALTER TABLE public.game_rooms ADD COLUMN IF NOT EXISTS total_rounds integer NOT NULL DEFAULT 10;
+ALTER TABLE public.game_rooms ADD CONSTRAINT game_rooms_total_rounds_check CHECK (total_rounds IN (5, 10));

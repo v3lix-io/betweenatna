@@ -1,0 +1,1 @@
+ALTER TABLE public.secret_tips ADD COLUMN IF NOT EXISTS used_round integer;

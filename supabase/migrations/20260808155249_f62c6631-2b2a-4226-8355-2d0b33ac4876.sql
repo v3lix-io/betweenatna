@@ -1,0 +1,1 @@
+ALTER TABLE public.game_rooms ADD COLUMN IF NOT EXISTS last_round_rating TEXT;
