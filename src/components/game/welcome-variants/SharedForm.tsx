@@ -33,27 +33,27 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
 
   return (
     <>
-      <div className={`bg-card rounded-2xl border border-border/50 p-6 sm:p-7 space-y-5 card-interactive ${cardClassName}`}>
+      <div className={`bg-card rounded-[20px] border border-border/80 p-[26px] px-6 space-y-[22px] card-interactive ${cardClassName}`}>
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-foreground">
+            <h2 className="text-[22px] font-extrabold leading-[1.35] text-foreground">
               {t("welcome.startTitle")}
             </h2>
             <button
               onClick={() => setShowHowTo(true)}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors rounded-lg px-2.5 py-1.5 hover:bg-muted/30"
+              className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground hover:text-primary transition-colors rounded-lg px-3 py-2 min-h-9 -me-2 hover:bg-muted/45"
             >
               <HelpCircle size={14} />
-              <span className="font-medium">{t("welcome.howToPlay")}</span>
+              <span className="font-semibold">{t("welcome.howToPlay")}</span>
             </button>
           </div>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-[1.75] mt-1">
             {t("welcome.startDesc")}
           </p>
         </div>
 
-        <div className="space-y-1.5">
-          <label className={`text-xs font-semibold text-muted-foreground uppercase tracking-[0.12em] ${isRTL ? "text-right block" : ""}`}>
+        <div className="space-y-2">
+          <label className={`text-xs font-semibold text-muted-foreground uppercase tracking-[0.06em] mb-0 ${isRTL ? "text-right block" : ""}`}>
             {t("welcome.nameLabel")}
           </label>
           <Input
@@ -61,7 +61,7 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
             onChange={(e) => setName(e.target.value)}
             maxLength={50}
             placeholder={t("welcome.namePlaceholder")}
-            className={`bg-muted/30 border-border/30 text-foreground placeholder:text-muted-foreground/50 text-base h-14 sm:h-12 rounded-xl px-4 focus-visible:ring-1 focus-visible:ring-primary/40 transition-all ${isRTL ? "text-right" : ""}`}
+            className={`bg-muted/20 border-border/90 text-foreground placeholder:text-muted-foreground/60 text-base h-14 sm:h-12 rounded-[14px] px-[18px] focus-visible:bg-card focus-visible:border-primary/55 focus-visible:ring-[3px] focus-visible:ring-primary/25 transition-all ${isRTL ? "text-right" : ""}`}
             onKeyDown={(e) => {
               if (e.key === "Enter") void submitCreate();
             }}
@@ -74,7 +74,7 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
           whileTap={{ scale: 0.97 }}
           onClick={() => void submitCreate()}
           disabled={!name.trim() || busy}
-          className={`w-full h-14 text-base font-bold bg-gradient-accent text-primary-foreground rounded-xl flex items-center justify-center gap-2 disabled:opacity-40 transition-all glow-accent shimmer ${buttonClassName}`}
+          className={`w-full h-14 text-base font-extrabold bg-gradient-accent text-primary-foreground rounded-[14px] flex items-center justify-center gap-2 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none hover:brightness-105 transition-all glow-accent shimmer ${buttonClassName}`}
         >
           {t("welcome.createRoom")}
           <ArrowRight size={16} className="rtl:rotate-180" />
@@ -82,10 +82,10 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
 
         <div className="relative py-0.5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border/20" />
+            <div className="w-full h-px bg-[linear-gradient(90deg,transparent,hsl(var(--border)/0.9)_30%,hsl(var(--border)/0.9)_70%,transparent)]" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-card px-4 text-[10px] text-muted-foreground/50 uppercase tracking-[0.2em] font-medium">
+            <span className="bg-card px-4 text-[11px] text-muted-foreground/70 uppercase tracking-[0.2em] font-medium">
               {isRTL ? "أو" : "or"}
             </span>
           </div>
@@ -93,7 +93,7 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
 
         <button
           onClick={onJoinRoom}
-          className="w-full flex items-center justify-center gap-2 text-[15px] text-muted-foreground hover:text-foreground transition-all h-12 rounded-lg hover:bg-muted/30 font-medium"
+          className="w-full flex items-center justify-center gap-2 text-[15px] text-muted-foreground hover:text-foreground transition-all min-h-[52px] rounded-[14px] hover:bg-muted/45 font-semibold"
         >
           <Link2 size={14} />
           {t("welcome.haveCode")}
@@ -117,13 +117,13 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative bg-card border border-border/50 rounded-2xl p-6 sm:p-8 w-full max-w-md space-y-5"
+              className="relative bg-card border border-border/80 rounded-[20px] p-6 sm:p-8 w-full max-w-md space-y-5 card-interactive"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-bold text-foreground">{t("welcome.howToPlay")}</h3>
                 <button
                   onClick={() => setShowHowTo(false)}
-                  className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-lg hover:bg-muted/30"
+                  className="text-muted-foreground hover:text-foreground transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg hover:bg-muted/45"
                 >
                   <X size={18} />
                 </button>
@@ -150,7 +150,7 @@ const SharedForm = ({ onCreateRoom, onJoinRoom, cardClassName = "", buttonClassN
               <motion.button
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setShowHowTo(false)}
-                className="w-full h-11 text-sm font-semibold bg-gradient-accent text-primary-foreground rounded-xl"
+                className="w-full h-[52px] text-sm font-bold bg-gradient-accent text-primary-foreground rounded-[14px]"
               >
                 {isRTL ? "فهمت! 🔥" : "Got it! 🔥"}
               </motion.button>

@@ -26,7 +26,7 @@ const SplitLayout = ({ onCreateRoom, onJoinRoom }: Props) => {
           >
             <h1
               dir="ltr"
-              className="text-[48px] sm:text-[54px] lg:text-[66px] font-black tracking-[-0.05em] lowercase select-none leading-none"
+              className="text-[48px] sm:text-[54px] lg:text-[66px] font-black tracking-[-0.045em] lowercase select-none leading-none"
               style={{ unicodeBidi: "isolate" }}
             >
               {logoLetters.map((letter, i) => (
@@ -46,7 +46,7 @@ const SplitLayout = ({ onCreateRoom, onJoinRoom }: Props) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.5 }}
-              className="mt-5 text-xs sm:text-sm tracking-[0.24em] md:pl-1 lowercase text-muted-foreground"
+              className="mt-3.5 text-xs sm:text-sm tracking-[0.26em] indent-[0.26em] md:pl-1 lowercase text-muted-foreground"
             >
               answer • compare • get roasted.
             </motion.p>

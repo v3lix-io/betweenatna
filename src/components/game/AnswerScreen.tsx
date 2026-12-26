@@ -57,7 +57,7 @@ const AnswerScreen = ({ playerName, playerNumber, roundNumber, totalRounds, ques
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="game-screen flex flex-col items-center justify-center px-4 sm:px-5 gap-4 sm:gap-5"
+      className="game-screen flex flex-col items-center justify-center px-5 gap-[18px]"
     >
       <EmojiReaction emoji={questionMood || "?"} trigger={showQuestionEmoji} />
 
@@ -75,7 +75,7 @@ const AnswerScreen = ({ playerName, playerNumber, roundNumber, totalRounds, ques
 
       {partnerSubmitted && (
         <motion.div initial={{ opacity: 0, y: -8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="flex items-center gap-2 max-w-md rounded-lg px-4 py-2 bg-primary/10 text-foreground text-sm font-semibold">
+          className="flex items-center gap-2 max-w-md rounded-[14px] px-4 py-2.5 bg-primary/10 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.18)] text-foreground text-sm font-semibold">
           <motion.span className="w-2 h-2 rounded-full bg-primary" animate={{ scale: [1, 1.6, 1] }} transition={{ duration: 1, repeat: Infinity }} />
           {lang === "ar" ? `${partnerName || "صاحبك"} جاوب! غير نتا لي باقي ⏳` : `${partnerName || "Your partner"} answered — waiting on you ⏳`}
         </motion.div>
@@ -88,7 +88,7 @@ const AnswerScreen = ({ playerName, playerNumber, roundNumber, totalRounds, ques
         transition={{ delay: 0.1, duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
         className="w-full max-w-md text-center py-2"
       >
-        <p className="game-copy text-xl sm:text-2xl font-semibold leading-relaxed text-foreground">
+        <p className="game-copy text-xl sm:text-2xl font-bold leading-[1.8] text-foreground">
           {question}
         </p>
       </motion.div>
@@ -115,14 +115,14 @@ const AnswerScreen = ({ playerName, playerNumber, roundNumber, totalRounds, ques
           placeholder={t("answer.placeholder")}
           inputMode="text"
           maxLength={500}
-          className={`bg-card border-border text-foreground placeholder:text-muted-foreground text-base min-h-[150px] rounded-lg p-4 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:border-primary/60 ${answer ? "border-primary/50" : ""} transition-colors resize-y font-medium ${isRTL ? "text-right" : "text-left"} ${!revealed ? "text-transparent selection:text-transparent" : ""}`}
+          className={`bg-muted/20 border-border/90 text-foreground placeholder:text-muted-foreground/60 text-base leading-[1.75] min-h-[150px] rounded-[14px] p-4 focus-visible:bg-card focus-visible:ring-[3px] focus-visible:ring-primary/25 focus-visible:border-primary/55 ${answer ? "border-primary/50" : ""} transition-colors resize-y font-medium ${isRTL ? "text-right" : "text-left"} ${!revealed ? "text-transparent selection:text-transparent" : ""}`}
         />
 
 
         <Button
           onClick={() => handleSubmit(answer)}
           disabled={!answer.trim() || submitting}
-          className="w-full h-12 text-base font-bold bg-gradient-accent rounded-lg"
+          className="w-full h-14 text-[15px] font-extrabold bg-gradient-accent rounded-[14px] shadow-[var(--shadow-accent)] hover:brightness-105 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none"
         >
           <Send size={18} />
           {t("answer.submit")}

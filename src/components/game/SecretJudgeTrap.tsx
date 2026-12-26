@@ -38,10 +38,10 @@ const SecretJudgeTrap = ({ playerName, roomCode, playerNumber, roundNumber, tota
         <motion.div
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.5, ease: EASE, delay: 0 }}
-          className="relative w-full max-w-md rounded-2xl border border-primary/40 bg-card/60 backdrop-blur-md p-4 space-y-3 shadow-[var(--shadow-accent)]"
+          className="relative w-full max-w-md rounded-[20px] border border-primary/40 bg-card/60 backdrop-blur-md p-[18px] space-y-3 shadow-[var(--shadow-accent)]"
           dir={isRTL ? "rtl" : "ltr"}
         >
-          <motion.span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-primary/50"
+          <motion.span aria-hidden className="pointer-events-none absolute inset-0 rounded-[20px] border-2 border-primary/50"
             animate={{ opacity: [0.2, 0.8, 0.2] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }} />
           {sent ? (
             <p className="text-[14px] font-semibold text-foreground text-center">
@@ -58,13 +58,13 @@ const SecretJudgeTrap = ({ playerName, roomCode, playerNumber, roundNumber, tota
               <textarea
                 value={tip} onChange={(e) => setTip(e.target.value.slice(0, 300))} rows={2}
                 placeholder={ar ? "مثلا: كيقول ما كيغارش ولكن..." : "e.g. claims he's never jealous, but..."}
-                className={`w-full rounded-xl bg-background/50 border border-border/50 p-3 text-[15px] text-foreground placeholder:text-muted-foreground/60 resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 ${isRTL ? "text-right" : "text-left"}`}
+                className={`w-full rounded-[14px] bg-muted/20 border border-border/90 p-3.5 text-[15px] leading-[1.75] text-foreground placeholder:text-muted-foreground/60 resize-none transition-all focus:outline-none focus:bg-card focus:border-primary/55 focus:ring-[3px] focus:ring-primary/25 ${isRTL ? "text-right" : "text-left"}`}
               />
               <div className="flex gap-2">
-                <button onClick={send} disabled={tip.trim().length < 2} className="flex-1 h-11 rounded-xl bg-primary text-primary-foreground text-[14px] font-bold transition-transform active:scale-[0.98] disabled:opacity-30">
+                <button onClick={send} disabled={tip.trim().length < 2} className="flex-1 min-h-[52px] rounded-[14px] bg-primary text-primary-foreground text-[14px] font-extrabold transition-all hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:saturate-[0.55]">
                   {ar ? "سيفط التبركيكة" : "Send the tip"}
                 </button>
-                <button onClick={() => setVisible(false)} className="px-4 h-10 rounded-xl text-muted-foreground text-[13px]">
+                <button onClick={() => setVisible(false)} className="px-4 min-h-[52px] rounded-[14px] text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all text-[13px] font-semibold">
                   {ar ? "لا" : "Skip"}
                 </button>
               </div>

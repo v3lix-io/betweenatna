@@ -130,18 +130,18 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="flex min-h-screen min-h-[100dvh] flex-col items-center justify-center gap-4 overflow-y-auto px-4 py-20 sm:px-5 sm:py-24"
+      className="flex min-h-screen min-h-[100dvh] flex-col items-center justify-center gap-[18px] overflow-y-auto px-5 py-20 sm:py-24"
     >
       <motion.div
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="flex w-full max-w-md items-start gap-3 rounded-2xl border border-primary/25 bg-card p-4"
+        className="flex w-full max-w-md items-start gap-3 rounded-[20px] border border-primary/25 bg-card p-[18px] card-interactive"
       >
         <Judge size="sm" />
         <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">{isAr ? "الاعترافات السرية" : "Secret confessions"}</p>
-          <p className="text-[15px] font-bold leading-relaxed text-foreground">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{isAr ? "الاعترافات السرية" : "Secret confessions"}</p>
+          <p className="text-[15px] font-bold leading-[1.8] text-foreground">
             {isAr
               ? "هاد المرة غادي نسولكم على بعضياتكم، وغادي نستعمل الأجوبة ضدكم."
               : "This time I'm asking about each other — and I'll use your answers against you."}
@@ -155,7 +155,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
           initial={{ opacity: 0, y: 18, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="w-full max-w-md space-y-4 rounded-3xl border border-border/50 bg-card p-5 card-interactive sm:p-6"
+          className="w-full max-w-md space-y-4 rounded-[24px] border border-border/85 bg-card p-[22px] card-interactive sm:p-6"
         >
           <div className="flex items-center justify-between gap-3">
             <span className="badge-pill">🤫 {answeredCount + 1}/2</span>
@@ -166,7 +166,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
 
           <CountdownTimer key={current.id} seconds={60} onTimeUp={skipCurrent} paused={busy} />
 
-          <p dir="auto" className="min-h-[72px] text-center text-[19px] font-bold leading-relaxed text-foreground sm:text-[21px]">
+          <p dir="auto" className="min-h-[72px] text-center text-[19px] font-bold leading-[1.8] text-foreground sm:text-[21px]">
             {current.question}
           </p>
 
@@ -176,7 +176,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
             maxLength={300}
             disabled={busy}
             placeholder={isAr ? `شنو كتعرف على ${partnerName}؟` : `What do you know about ${partnerName}?`}
-            className={`min-h-[130px] resize-none rounded-xl border-border/50 bg-background/40 text-[17px] font-medium text-foreground placeholder:text-muted-foreground/70 focus-visible:ring-primary/60 ${isRTL ? "text-right" : "text-left"}`}
+            className={`min-h-[130px] resize-none rounded-[14px] border-border/90 bg-muted/20 text-[17px] leading-[1.75] font-medium text-foreground placeholder:text-muted-foreground/60 focus-visible:bg-card focus-visible:border-primary/55 focus-visible:ring-[3px] focus-visible:ring-primary/25 ${isRTL ? "text-right" : "text-left"}`}
           />
 
           <div className="space-y-2">
@@ -184,7 +184,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
               whileTap={{ scale: 0.97 }}
               onClick={() => void finish(false)}
               disabled={busy || !answer.trim()}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-accent text-sm font-bold text-primary-foreground transition-opacity disabled:opacity-30"
+              className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[14px] bg-gradient-accent text-sm font-extrabold text-primary-foreground shadow-[var(--shadow-accent)] transition-all hover:brightness-105 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none"
             >
               <Send size={17} /> {busy ? (isAr ? "كنسجلو..." : "Saving...") : (isAr ? "سجلها فالسر" : "Seal the confession")}
             </motion.button>
@@ -192,7 +192,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
               type="button"
               onClick={skipCurrent}
               disabled={busy}
-              className="flex h-10 w-full items-center justify-center gap-2 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] text-[13px] font-semibold text-muted-foreground transition-all hover:bg-muted/40 hover:text-foreground disabled:opacity-45"
             >
               <SkipForward size={14} /> {isAr ? "دوز هاد السؤال" : "Skip this one"}
             </button>
@@ -202,7 +202,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex w-full max-w-md flex-col items-center gap-4 rounded-3xl border border-border/50 bg-card p-7 text-center card-interactive"
+          className="flex w-full max-w-md flex-col items-center gap-[18px] rounded-[24px] border border-border/85 bg-card p-7 text-center card-interactive"
         >
           <motion.div
             animate={bothDone ? { scale: [1, 1.08, 1] } : { rotate: [0, -5, 5, 0] }}
@@ -222,7 +222,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
               key={bothDone ? "both-done" : waitingLine}
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[15px] font-medium leading-relaxed text-muted-foreground"
+              className="text-[15px] font-medium leading-[1.75] text-muted-foreground"
             >
               {bothDone
                 ? (isAr ? "الفهاماطور كيقاد أول سؤال… شد راسك 😈" : "Fhamateur is preparing round one… get ready 😈")
@@ -232,7 +232,7 @@ const ConfessionsScreen = ({ roomId, playerNumber, partnerName, isHost, request,
             </motion.p>
           </div>
           {loaded && !bothDone && (
-            <div className="flex items-center gap-2 rounded-full bg-muted/40 px-4 py-2 text-[12px] font-bold text-muted-foreground">
+            <div className="flex items-center gap-2 rounded-full bg-muted/40 shadow-[inset_0_0_0_1px_hsl(var(--border)/0.5)] px-4 py-2.5 text-[12px] font-bold text-muted-foreground">
               <span className={`h-2 w-2 rounded-full ${done[otherPlayer] ? "bg-primary" : "bg-muted-foreground/40"}`} />
               {done[otherPlayer]
                 ? (isAr ? "صاحبك سالا — الجولة الأولى جاية" : "Your partner is done — round one is next")

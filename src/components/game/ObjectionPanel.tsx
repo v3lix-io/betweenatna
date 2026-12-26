@@ -91,22 +91,22 @@ const ObjectionPanel = ({ roomId, playerNumber, myName, partnerName, lastRoast, 
 
   const idleCard = (
           <motion.div key="idle" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, ease: EASE }}
-            className="space-y-2 rounded-2xl border border-dashed border-primary/40 bg-card/60 p-4">
+            className="space-y-3 rounded-[20px] border border-dashed border-primary/40 bg-card/60 p-[18px]">
             {confirming ? (
               <>
                 <p className="text-center text-[13px] font-semibold text-foreground">
                   {ar ? "كتب جملة تحتج بها على الحكم. ردّ بالك: كل مرة كتحتج، الفهاماطور كيتعصب كثر. متأكد؟" : "Write one line appealing the verdict. Careful: every appeal makes Fhamateur angrier. Sure?"}
                 </p>
                 <div className="grid grid-cols-2 gap-2">
-                  <button onClick={() => setConfirming(false)} className="min-h-11 rounded-xl border border-border text-[13px] font-bold text-muted-foreground">{ar ? "خليها" : "Never mind"}</button>
+                  <button onClick={() => setConfirming(false)} className="min-h-[52px] rounded-[14px] border border-border/90 text-[13px] font-bold text-muted-foreground transition-all hover:bg-muted/40 hover:text-foreground">{ar ? "خليها" : "Never mind"}</button>
                   <motion.button whileTap={{ scale: 0.97 }} disabled={busy} onClick={() => void start()}
-                    className="min-h-11 rounded-xl bg-gradient-accent text-[13px] font-bold text-primary-foreground disabled:opacity-50">{ar ? "يالاه، قلبها!" : "Flip it!"}</motion.button>
+                    className="min-h-[52px] rounded-[14px] bg-gradient-accent text-[13px] font-extrabold text-primary-foreground shadow-[var(--shadow-accent)] transition-all hover:brightness-105 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none">{ar ? "يالاه، قلبها!" : "Flip it!"}</motion.button>
                 </div>
               </>
             ) : (
               <>
                 <motion.button whileTap={{ scale: 0.97 }} onClick={() => setConfirming(true)}
-                  className="h-12 w-full rounded-xl border border-primary/50 bg-primary/10 text-[15px] font-black text-foreground">
+                  className="min-h-[52px] w-full rounded-[14px] border border-primary/50 bg-primary/10 text-[15px] font-black text-foreground transition-all hover:bg-primary/15">
                   قلّب 6-9 🔄
                 </motion.button>
                 <p className="text-center text-[12px] text-muted-foreground">{ar ? "ما عجبكش الحكم؟ احتج عليه (مرة فكل جولة)" : "Don't like the verdict? Appeal it (once per round)"}</p>
@@ -122,16 +122,16 @@ const ObjectionPanel = ({ roomId, playerNumber, myName, partnerName, lastRoast, 
           const name = c.player === playerNumber ? myName : partnerName;
           return (
             <motion.div key={c.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ease: EASE }}
-              className="space-y-3 rounded-2xl border border-primary/40 bg-card p-5">
+              className="space-y-3 rounded-[20px] border border-primary/40 bg-card p-[22px] card-interactive">
               <div className="text-[12px] font-black uppercase tracking-[0.14em] text-primary">
                 🔄 {ar ? `${name} قلبها 6-9` : `${name} flipped it 6-9`}
               </div>
-              <p className="rounded-xl bg-muted/40 px-3 py-2.5 text-[14px] italic text-muted-foreground">
+              <p className="rounded-[14px] bg-muted/35 shadow-[inset_0_0_0_1px_hsl(var(--border)/0.45)] px-4 py-3 text-[14px] italic leading-[1.75] text-muted-foreground">
                 « {c.text || (ar ? "… سكت وما كتب والو" : "… went silent")} »
               </p>
               <div className="flex gap-2">
                 <span aria-hidden className="text-xl">☕</span>
-                <p className="text-[15px] font-bold leading-relaxed text-foreground">{c.reply}</p>
+                <p className="text-[15px] font-bold leading-[1.8] text-foreground">{c.reply}</p>
               </div>
             </motion.div>
           );
@@ -140,22 +140,22 @@ const ObjectionPanel = ({ roomId, playerNumber, myName, partnerName, lastRoast, 
       <AnimatePresence mode="wait">
         {iAmWriting ? (
           <motion.div key="writing" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ ease: EASE }}
-            className="space-y-3 rounded-2xl border-2 border-primary bg-primary/10 p-5 shadow-[0_0_30px_hsl(var(--primary)/0.35)]">
+            className="space-y-3 rounded-[20px] border-2 border-primary bg-primary/10 p-[22px] shadow-[0_0_30px_hsl(var(--primary)/0.35)]">
             <div className="flex items-center justify-between">
               <p className="text-[14px] font-black text-foreground">{ar ? "الفهاماطور كيتصنت ليك… دافع على راسك!" : "Fhamateur is listening… defend yourself!"}</p>
             </div>
             <textarea autoFocus maxLength={160} value={text} onChange={(e) => setText(e.target.value)} disabled={busy}
               aria-label={ar ? "دفاعك" : "Your defense"}
               placeholder={ar ? "جملة وحدة… قصفو ولا برر راسك" : "One line… defend or fire back"}
-              className="h-20 w-full resize-none rounded-xl border border-border bg-background/70 p-3 text-[15px] text-foreground outline-none focus:border-primary" />
+              className="h-20 w-full resize-none rounded-[14px] border border-border/90 bg-muted/20 p-3.5 text-[15px] leading-[1.75] text-foreground outline-none transition-all focus:bg-card focus:border-primary/55 focus:ring-[3px] focus:ring-primary/25" />
             <motion.button whileTap={{ scale: 0.97 }} disabled={busy} onClick={() => void submit()}
-              className="h-11 w-full rounded-xl bg-gradient-accent text-sm font-bold text-primary-foreground disabled:opacity-50">
+              className="min-h-[52px] w-full rounded-[14px] bg-gradient-accent text-sm font-extrabold text-primary-foreground shadow-[var(--shadow-accent)] transition-all hover:brightness-105 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none">
               {busy ? (ar ? "الفهاماطور كيوجد الرد…" : "Fhamateur is cooking a reply…") : (ar ? "صيفط ليه 🔥" : "Send it 🔥")}
             </motion.button>
           </motion.div>
         ) : writing ? (
           <motion.div key="watching" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            className="space-y-2 rounded-2xl border border-secondary/40 bg-card p-5 text-center">
+            className="space-y-2 rounded-[20px] border border-secondary/40 bg-card p-[22px] text-center card-interactive">
             <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity }} className="text-3xl" aria-hidden>🍿</motion.div>
             <p className="text-[14px] font-bold text-foreground">
               {ar ? `${partnerName} ما رضاش بالقصف وكيعرق باش يدافع على راسو…` : `${partnerName} rejected the roast and is sweating out a defense…`}

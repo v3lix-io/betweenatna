@@ -93,11 +93,11 @@ const WelcomeScreen = ({ onCreateRoom, onJoinRoom }: WelcomeScreenProps) => {
             className="fixed bottom-0 left-0 right-0 pb-[max(1rem,env(safe-area-inset-bottom))] text-center z-10"
           >
             <div dir="ltr" className="flex items-center justify-center gap-2 text-xs text-muted-foreground font-medium tracking-wide">
-              <a href="https://www.instagram.com/arbw_13/" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+              <a href="https://www.instagram.com/arbw_13/" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors inline-block px-1.5 py-2.5 hover:underline underline-offset-[3px]">
                 Made by Mohammed
               </a>
               <span className="opacity-40">•</span>
-              <a href="https://ko-fi.com/arbw_13" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              <a href="https://ko-fi.com/arbw_13" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors inline-block px-1.5 py-2.5 hover:underline underline-offset-[3px]">
                 ☕ Buy me a coffee
               </a>
             </div>

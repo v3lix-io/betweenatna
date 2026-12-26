@@ -32,7 +32,7 @@
     --gradient-subtle: linear-gradient(135deg, hsl(345 82% 52% / 0.05), hsl(270 65% 50% / 0.05));
     --gradient-bg: linear-gradient(180deg, hsl(220 16% 96%) 0%, hsl(230 18% 94%) 100%);
     --shadow-accent: 0 6px 28px -4px hsl(345 82% 52% / 0.3);
-    --shadow-card: 0 1px 3px hsl(220 25% 8% / 0.04), 0 0 0 1px hsl(220 25% 8% / 0.02);
+    --shadow-card: 0 1px 2px hsl(220 25% 8% / 0.05), 0 12px 32px -16px hsl(220 25% 8% / 0.16), inset 0 1px 0 hsl(0 0% 100% / 0.9);
     --shadow-card-hover: 0 16px 48px -8px hsl(220 25% 8% / 0.1), 0 0 0 1px hsl(220 25% 8% / 0.04);
     --glow-primary: 0 0 60px -12px hsl(345 82% 52% / 0.12);
     --sidebar-background: 0 0% 100%;
@@ -149,9 +149,9 @@
 
   .card-surface {
     background: hsl(var(--card));
-    border: 1px solid hsl(var(--border) / 0.6);
+    border: 1px solid hsl(var(--border) / 0.85);
     box-shadow: var(--shadow-card);
-    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.2s ease;
   }
 
   .card-surface:hover {
@@ -161,7 +161,7 @@
 
   .card-interactive {
     box-shadow: var(--shadow-card);
-    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.2s ease;
   }
 
   .card-interactive:hover {
@@ -182,7 +182,7 @@
     font-size: 1.0625rem;
     font-weight: 700;
     letter-spacing: 0;
-    line-height: 1.6;
+    line-height: 1.75;
   }
 
   /* Shimmer */
@@ -207,6 +207,11 @@
     0% { left: -100%; }
     40% { left: 200%; }
     100% { left: 200%; }
+  }
+
+  @keyframes waitRing {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.14); }
+    50% { box-shadow: 0 0 0 7px hsl(var(--primary) / 0); }
   }
 
   /* Ambient glow */
@@ -281,27 +286,28 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    padding: 0.3rem 0.875rem;
+    padding: 0.375rem 1rem;
     border-radius: 9999px;
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     letter-spacing: 0.04em;
     background: hsl(var(--muted));
     color: hsl(var(--muted-foreground));
-    border: 1px solid hsl(var(--border) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.9);
+    box-shadow: 0 1px 2px hsl(220 25% 8% / 0.05);
   }
 
   /* Glass card */
   .glass-card {
     background: hsl(var(--card) / 0.85);
-    border: 1px solid hsl(var(--border) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.85);
     box-shadow: var(--shadow-card);
     backdrop-filter: blur(12px);
   }
 
   .glass-card-elevated {
     background: hsl(var(--card) / 0.92);
-    border: 1px solid hsl(var(--border) / 0.5);
+    border: 1px solid hsl(var(--border) / 0.85);
     box-shadow: var(--shadow-card-hover);
     backdrop-filter: blur(16px);
   }
@@ -320,6 +326,11 @@
 .game-screen .game-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
 .game-shell input, .game-shell textarea { scroll-margin-block: 5rem; }
 .game-shell :is(h1, h2, h3, p, span) { letter-spacing: 0; }
+.game-shell :is(h1, h2, h3) { text-wrap: balance; }
+.game-shell button { touch-action: manipulation; }
+.game-shell button:active:not(:disabled) { transform: scale(0.98); }
+.game-shell :is(button, a, input, textarea, [tabindex]):focus-visible { outline: none; box-shadow: 0 0 0 3px hsl(var(--ring) / 0.28); }
+.game-shell :is(input, textarea)::placeholder { color: hsl(var(--muted-foreground) / 0.62); }
 @media (prefers-reduced-motion: reduce) {
   .game-shell *, .game-shell *::before, .game-shell *::after { animation: none !important; transition: none !important; }
 }

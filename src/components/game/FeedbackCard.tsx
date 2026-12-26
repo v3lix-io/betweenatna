@@ -37,7 +37,7 @@ const FeedbackCard = ({ roomCode, playerNumber, playerName }: Props) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.5, ease: EASE }}
-      className="w-full max-w-md rounded-2xl border border-border/50 bg-card p-4 space-y-3"
+      className="w-full max-w-md rounded-[20px] border border-border/85 bg-card p-[18px] space-y-3 card-interactive"
       dir={isRTL ? "rtl" : "ltr"}
     >
       {sent ? (
@@ -55,7 +55,7 @@ const FeedbackCard = ({ roomCode, playerNumber, playerName }: Props) => {
                 key={r.v}
                 onClick={() => setRating(r.v)}
                 aria-label={`${r.v}/5`}
-                className={`flex-1 h-14 rounded-xl border flex flex-col items-center justify-center transition-all ${rating === r.v ? "border-primary bg-primary/15 scale-105" : "border-border/40 bg-muted/20 hover:bg-muted/40"}`}
+                className={`flex-1 min-h-[56px] rounded-[14px] border flex flex-col items-center justify-center transition-all hover:-translate-y-px ${rating === r.v ? "border-primary bg-primary/[0.08] shadow-[0_0_0_1px_hsl(var(--primary)),0_12px_26px_-14px_hsl(var(--primary)/0.45)] scale-105" : "border-border/90 bg-card hover:border-primary/40"}`}
               >
                 <span className="text-xl leading-none">{r.emoji}</span>
                 <span className="text-[10px] font-bold text-muted-foreground mt-1">{r.v}</span>
@@ -67,10 +67,10 @@ const FeedbackCard = ({ roomCode, playerNumber, playerName }: Props) => {
               <textarea
                 value={idea} onChange={(e) => setIdea(e.target.value.slice(0, 400))} rows={2}
                 placeholder={ar ? "شنو الفكرة ولا السؤال لي باغي تشوف فالماتش الجاي؟ (اختياري)" : "What idea or question do you want next? (optional)"}
-                className={`w-full rounded-xl bg-background/50 border border-border/50 p-3 text-[14px] text-foreground placeholder:text-muted-foreground/60 resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 ${isRTL ? "text-right" : "text-left"}`}
+                className={`w-full rounded-[14px] bg-muted/20 border border-border/90 p-3.5 text-[14px] leading-[1.75] text-foreground placeholder:text-muted-foreground/60 resize-none transition-all focus:outline-none focus:bg-card focus:border-primary/55 focus:ring-[3px] focus:ring-primary/25 ${isRTL ? "text-right" : "text-left"}`}
               />
               <button onClick={send} disabled={busy}
-                className="w-full h-10 rounded-xl bg-primary/20 border border-primary/40 text-foreground text-[14px] font-bold disabled:opacity-40">
+                className="w-full min-h-[52px] rounded-[14px] bg-primary/20 border border-primary/40 text-foreground text-[14px] font-extrabold transition-all hover:bg-primary/25 disabled:opacity-45 disabled:saturate-[0.55]">
                 {ar ? "صيفط" : "Send"}
               </button>
             </motion.div>

@@ -106,7 +106,7 @@ const RoundResultScreen = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="flex flex-col items-center min-h-screen min-h-[100dvh] px-4 sm:px-5 py-6 sm:py-8 gap-4 sm:gap-5 overflow-y-auto"
+      className="flex flex-col items-center min-h-screen min-h-[100dvh] px-5 py-6 sm:py-8 gap-[18px] overflow-y-auto"
     >
       {/* Round badge */}
       <motion.div initial={{ y: -16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="badge-pill">
@@ -118,18 +118,18 @@ const RoundResultScreen = ({
         initial={{ scale: 0.85, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.1, type: "spring", stiffness: 150, damping: 15 }}
-        className="bg-card border border-border/50 rounded-2xl p-5 text-center w-full max-w-md relative overflow-hidden border-gradient"
+        className="bg-card border border-border/85 rounded-[20px] px-5 py-6 text-center w-full max-w-md relative overflow-hidden border-gradient card-interactive"
       >
         <div className="relative z-10">
-          <p className="text-[11px] text-muted-foreground mb-2 uppercase tracking-[0.2em] font-bold">{t("result.compatibility")}</p>
+          <p className="text-[11px] text-muted-foreground mb-2.5 uppercase tracking-[0.16em] font-bold">{t("result.compatibility")}</p>
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: [0, 1.15, 1] }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-5xl sm:text-6xl font-black text-gradient-accent tracking-tighter score-display flex items-center justify-center gap-2"
+            className="text-[56px] sm:text-6xl font-black text-gradient-accent tracking-[-0.03em] score-display flex items-center justify-center gap-2.5"
           >
             <AnimatedCounter value={compatibilityScore} delay={0.4} duration={1.5} />
-            <span className="text-3xl">{scoreEmoji}</span>
+            <span className="text-[32px] -translate-y-0.5">{scoreEmoji}</span>
           </motion.div>
         </div>
       </motion.div>
@@ -138,7 +138,7 @@ const RoundResultScreen = ({
       {question && (
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, ease: EASE }}
           className="w-full max-w-md text-center space-y-2 px-1">
-          <p className="text-[17px] font-semibold text-foreground leading-relaxed">{question}</p>
+          <p className="text-[17px] font-bold text-foreground leading-[1.8] max-w-[30ch] mx-auto">{question}</p>
         </motion.div>
       )}
 
@@ -148,11 +148,11 @@ const RoundResultScreen = ({
         { name: player2Name, answer: player2Answer, s: player2Scores, tone: "secondary", delay: 0.9 },
       ].map((p, i) => (
         <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: p.delay, duration: 0.5, ease: EASE }}
-          className="bg-card border border-border/50 rounded-2xl p-4 w-full max-w-md space-y-2.5">
+          className="bg-card border border-border/85 rounded-[20px] p-[18px] w-full max-w-md space-y-3 card-interactive">
           <div className="flex items-center justify-between gap-2">
-            <p className={`text-[12px] font-bold uppercase tracking-[0.12em] ${p.tone === "primary" ? "text-primary" : "text-secondary"}`}>{p.name}</p>
+            <p className={`text-[12.5px] font-extrabold uppercase tracking-[0.06em] ${p.tone === "primary" ? "text-primary" : "text-secondary"}`}>{p.name}</p>
           </div>
-          <p className="text-[16px] text-foreground leading-relaxed font-medium bg-muted/40 rounded-xl px-3.5 py-2.5">“{p.answer || "—"}”</p>
+          <p className="text-[16px] text-foreground leading-[1.75] font-medium bg-muted/35 shadow-[inset_0_0_0_1px_hsl(var(--border)/0.45)] rounded-[14px] px-4 py-3">“{p.answer || "—"}”</p>
           {showVerdict && p.s?.Verdict && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 + i * 0.35, ease: EASE }}
               className="text-[15px] text-foreground leading-relaxed">
@@ -167,15 +167,15 @@ const RoundResultScreen = ({
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, ease: EASE }}
-        className="bg-card border border-border/50 rounded-2xl p-5 w-full max-w-md border-gradient"
+        className="bg-card border border-border/85 rounded-[20px] p-[22px] w-full max-w-md border-gradient card-interactive"
       >
         {showVerdict ? (
           <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.5, ease: EASE }}
             className="flex items-start gap-3">
             <Judge size="sm" />
-            <div className="flex-1 min-w-0 space-y-1.5">
-              <p className="text-[11px] text-muted-foreground uppercase tracking-[0.2em] font-bold">{t("result.judge")}</p>
-              {headline && <p className="text-lg font-black text-foreground leading-snug">{headline}</p>}
+            <div className="flex-1 min-w-0 space-y-2">
+              <p className="text-[11px] text-muted-foreground uppercase tracking-[0.16em] font-bold">{t("result.judge")}</p>
+              {headline && <p className="text-lg font-black text-foreground leading-[1.5]">{headline}</p>}
               <p className="judge-speak text-foreground">{coupleVerdict}</p>
             </div>
           </motion.div>
@@ -196,15 +196,15 @@ const RoundResultScreen = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.35, ease: EASE }}
-          className="w-full max-w-md space-y-3 rounded-2xl border border-secondary/35 bg-card p-5"
+          className="w-full max-w-md space-y-3 rounded-[20px] border border-secondary/35 bg-card p-[22px] card-interactive"
         >
           <div className="flex items-center gap-2 text-[12px] font-black uppercase tracking-[0.14em] text-secondary">
             <span aria-hidden>🤫</span> {lang === "ar" ? "اعتراف من عند واحد فيكم" : "A confession from one of you"}
           </div>
-          <p className="text-[16px] font-bold leading-relaxed text-foreground">{confessionCallback.text}</p>
+          <p className="text-[16px] font-bold leading-[1.8] text-foreground">{confessionCallback.text}</p>
           {playerNumber === confessionCallback.about ? (
             confessionGuessed ? (
-              <p className="rounded-xl bg-muted/40 px-3 py-2.5 text-center text-[13px] font-semibold text-muted-foreground">
+              <p className="rounded-[14px] bg-muted/35 shadow-[inset_0_0_0_1px_hsl(var(--border)/0.45)] px-3 py-3 text-center text-[13px] font-semibold text-muted-foreground leading-[1.7]">
                 {lang === "ar" ? "تخمينك تسجل 🤫 الحقيقة غادي تبان فالحكم النهائي." : "Your guess is sealed 🤫 The truth comes out in the final verdict."}
               </p>
             ) : (
@@ -214,11 +214,11 @@ const RoundResultScreen = ({
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <motion.button whileTap={{ scale: 0.97 }} disabled={guessBusy} onClick={() => void handleConfessionGuess("friend")}
-                    className="min-h-11 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-[13px] font-bold text-foreground disabled:opacity-50">
+                    className="min-h-[52px] rounded-[14px] border border-primary/40 bg-primary/10 px-3 py-2 text-[13px] font-bold text-foreground transition-all hover:bg-primary/15 disabled:opacity-45">
                     {lang === "ar" ? "صاحبي قالها" : "My friend said it"}
                   </motion.button>
                   <motion.button whileTap={{ scale: 0.97 }} disabled={guessBusy} onClick={() => void handleConfessionGuess("fake")}
-                    className="min-h-11 rounded-xl border border-secondary/40 bg-secondary/10 px-3 py-2 text-[13px] font-bold text-foreground disabled:opacity-50">
+                    className="min-h-[52px] rounded-[14px] border border-secondary/40 bg-secondary/10 px-3 py-2 text-[13px] font-bold text-foreground transition-all hover:bg-secondary/15 disabled:opacity-45">
                     {lang === "ar" ? "الفهاماطور اخترعها" : "Fhamateur invented it"}
                   </motion.button>
                 </div>
@@ -249,7 +249,7 @@ const RoundResultScreen = ({
         <motion.div
           animate={{ opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 1.8, repeat: Infinity }}
-          className="w-full max-w-md h-14 text-base font-bold bg-card border border-border/60 text-foreground rounded-xl flex items-center justify-center gap-2"
+          className="w-full max-w-md min-h-[52px] text-base font-bold bg-card border border-border/85 text-foreground rounded-[14px] flex items-center justify-center gap-2 transition-all hover:bg-muted/35"
         >
           {lang === "ar" ? "في انتظار المضيف يدوز للسؤال الجاي ⏳" : "Waiting for host to continue ⏳"}
         </motion.div>
@@ -259,7 +259,7 @@ const RoundResultScreen = ({
         whileTap={{ scale: 0.97 }}
         onClick={onNext}
         disabled={objectionBusy}
-        className="w-full max-w-md h-12 disabled:opacity-40 text-sm font-bold bg-gradient-accent text-primary-foreground rounded-xl flex items-center justify-center gap-2 "
+        className="w-full max-w-md h-14 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none text-[15px] font-extrabold bg-gradient-accent text-primary-foreground rounded-[14px] shadow-[var(--shadow-accent)] hover:brightness-105 hover:-translate-y-px transition-all flex items-center justify-center gap-2 "
       >
         {isLastRound ? t("result.showFinal") : t("result.nextQuestion")}
         <ArrowRight size={16} className="ms-2 rtl:rotate-180" />

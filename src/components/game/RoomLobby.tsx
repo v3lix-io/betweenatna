@@ -61,10 +61,10 @@ const Avatar = ({ name, lookupName, color, delay = 0, size = "md", editable = fa
       {needsGenderChoice && (
         <div className="flex items-center gap-1 bg-muted/30 border border-border/30 rounded-full p-0.5">
           <Button variant="ghost" size="icon" type="button" onClick={() => flip("male")}
-            className={`w-6 h-6 rounded-full text-[11px] flex items-center justify-center transition-all ${gender === "male" ? "bg-primary/25 ring-1 ring-primary/50" : "opacity-50 hover:opacity-100"}`}
+            className={`w-8 h-8 min-h-[32px] rounded-full text-[11px] flex items-center justify-center transition-all ${gender === "male" ? "bg-primary/25 ring-1 ring-primary/50" : "opacity-50 hover:opacity-100"}`}
             aria-label="Male avatar" aria-pressed={gender === "male"}>👨</Button>
           <Button variant="ghost" size="icon" type="button" onClick={() => flip("female")}
-            className={`w-6 h-6 rounded-full text-[11px] flex items-center justify-center transition-all ${gender === "female" ? "bg-primary/25 ring-1 ring-primary/50" : "opacity-50 hover:opacity-100"}`}
+            className={`w-8 h-8 min-h-[32px] rounded-full text-[11px] flex items-center justify-center transition-all ${gender === "female" ? "bg-primary/25 ring-1 ring-primary/50" : "opacity-50 hover:opacity-100"}`}
             aria-label="Female avatar" aria-pressed={gender === "female"}>👩</Button>
         </div>
       )}
@@ -90,7 +90,7 @@ const WaitingAvatar = ({ delay = 0 }: { delay?: number }) => (
     initial={{ scale: 0 }}
     animate={{ scale: 1 }}
     transition={{ type: "spring", stiffness: 200, damping: 20, delay }}
-    className="w-14 h-14 rounded-2xl border-2 border-dashed border-muted-foreground/20 flex items-center justify-center"
+    className="w-14 h-14 rounded-2xl border-2 border-dashed border-muted-foreground/30 flex items-center justify-center animate-[waitRing_2.4s_ease-in-out_infinite]"
   >
     <motion.div
       animate={{ opacity: [0.2, 0.5, 0.2] }}
@@ -106,7 +106,7 @@ const CodeDigit = ({ char, index }: { char: string; index: number }) => (
     initial={{ opacity: 0, y: 12, rotateX: -90 }}
     animate={{ opacity: 1, y: 0, rotateX: 0 }}
     transition={{ delay: 0.1 + index * 0.06, type: "spring", stiffness: 300, damping: 20 }}
-    className="inline-block w-8 sm:w-10 h-10 sm:h-12 rounded-lg bg-muted/40 border border-border/30 flex items-center justify-center text-lg sm:text-xl font-mono font-black text-foreground"
+    className="inline-flex w-9 sm:w-10 h-11 sm:h-12 rounded-[10px] bg-card border border-border/95 shadow-[0_1px_2px_hsl(220_25%_8%/0.06),inset_0_-2px_0_hsl(var(--muted)/0.8)] items-center justify-center text-xl font-mono font-black text-foreground tabular-nums"
   >
     {char}
   </motion.span>
@@ -120,14 +120,14 @@ const RoundsPicker = ({ value, onChange }: { value: number; onChange?: (n: 5 | 1
     { n: 10, title: en ? "Full match" : "ماتش كامل", desc: en ? "10 rounds" : "10 جولات · التجربة الكاملة", icon: "🔥" },
   ];
   return (
-    <div className="grid grid-cols-2 gap-2" dir={en ? "ltr" : "rtl"}>
+    <div className="grid grid-cols-2 gap-2.5" dir={en ? "ltr" : "rtl"}>
       {opts.map((o) => {
         const active = value === o.n;
         return (
           <Button variant="outline" key={o.n} type="button" aria-pressed={active} disabled={!onChange} onClick={() => onChange?.(o.n)}
-            className={`h-auto min-h-20 min-w-0 block whitespace-normal rounded-lg border p-3 text-start ${active ? "border-primary bg-primary/10" : "border-border/50 bg-card/40"}`}>
-            <div className="text-[15px] font-bold text-foreground">{o.icon} {o.title}</div>
-            <div className="text-[12px] text-muted-foreground mt-0.5">{o.desc}</div>
+            className={`h-auto min-h-[84px] min-w-0 block whitespace-normal rounded-[14px] border p-3.5 text-start transition-all hover:-translate-y-px hover:border-primary/40 hover:shadow-[0_10px_24px_-14px_hsl(220_25%_8%/0.25)] ${active ? "border-primary bg-primary/[0.08] shadow-[0_0_0_1px_hsl(var(--primary)),0_12px_26px_-14px_hsl(var(--primary)/0.45)]" : "border-border/90 bg-card shadow-[0_1px_2px_hsl(220_25%_8%/0.04)]"}`}>
+            <div className="text-[15px] font-extrabold text-foreground">{o.icon} {o.title}</div>
+            <div className="text-[12px] text-muted-foreground mt-1 leading-[1.6]">{o.desc}</div>
           </Button>
         );
       })}
@@ -226,8 +226,8 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
   };
 
   const card = "w-full max-w-md min-w-0 py-3 sm:py-5";
-  const backBtn = "w-full text-[15px] text-muted-foreground hover:text-foreground transition-all h-12 flex items-center justify-center gap-2 rounded-xl hover:bg-muted/20 font-medium";
-  const ctaBtn = "w-full h-14 text-base font-bold bg-gradient-accent text-primary-foreground rounded-xl flex items-center justify-center gap-2.5 disabled:opacity-40 transition-all shadow-[var(--shadow-accent)] hover:shadow-[var(--shadow-accent)] hover:brightness-110 active:scale-[0.98]";
+  const backBtn = "w-full text-[15px] text-muted-foreground hover:text-foreground transition-all min-h-[52px] flex items-center justify-center gap-2 rounded-[14px] hover:bg-muted/45 font-semibold";
+  const ctaBtn = "w-full h-14 text-base font-extrabold bg-gradient-accent text-primary-foreground rounded-[14px] flex items-center justify-center gap-2.5 disabled:opacity-45 disabled:saturate-[0.55] disabled:shadow-none transition-all shadow-[var(--shadow-accent)] hover:shadow-[0_10px_32px_-6px_hsl(var(--primary)/0.42)] hover:brightness-105 hover:-translate-y-px active:scale-[0.98]";
 
   // ─── Waiting for Host ───
   if (mode === "waiting-for-host") {
@@ -236,7 +236,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
         initial={{ opacity: 0, y: 30, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className={card + " space-y-6"}
+        className={card + " space-y-[22px]"}
       >
         {secretAvatar}
         <RoundsPicker value={totalRounds} />
@@ -244,7 +244,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
         <div className="flex items-center justify-center gap-5">
           <div className="flex flex-col items-center gap-2">
             <Avatar name={playerName} lookupName={rawPlayerName} color="secondary" delay={0.1} editable onChanged={refresh} />
-            <span className="text-sm font-semibold text-foreground max-w-[120px] text-center leading-tight">{playerName}</span>
+            <span className="text-sm font-bold text-foreground max-w-[120px] text-center leading-tight">{playerName}</span>
           </div>
           <motion.div
             initial={{ scaleX: 0 }}
@@ -252,7 +252,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
             transition={{ delay: 0.3, duration: 0.4 }}
             className="flex flex-col items-center gap-1"
           >
-            <div className="w-12 h-[2px] bg-gradient-to-r from-secondary/40 via-primary/40 to-primary/40 rounded-full" />
+            <div className="w-11 h-[2px] bg-gradient-to-r from-secondary/40 via-primary/40 to-primary/40 rounded-full" />
             <PulsingDots />
           </motion.div>
           <div className="flex flex-col items-center gap-2">
@@ -261,7 +261,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
             ) : (
               <WaitingAvatar delay={0.2} />
             )}
-            <span className="text-sm font-semibold text-foreground/80 max-w-[120px] text-center leading-tight">
+            <span className="text-sm font-bold text-foreground/80 max-w-[120px] text-center leading-tight">
               {partnerName || "Host"}
             </span>
           </div>
@@ -299,7 +299,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
         initial={{ opacity: 0, y: 30, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className={card + " space-y-5"}
+        className={card + " space-y-[22px]"}
       >
         <motion.div
           initial={{ opacity: 0, y: -8 }}
@@ -308,12 +308,12 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
           className="space-y-1.5"
         >
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/15 to-secondary/15 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/15 to-secondary/15 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.14)] flex items-center justify-center">
               <Zap className="text-primary" size={16} />
             </div>
-            <h3 className="text-base font-bold text-foreground">{t("lobby.joinRoom")}</h3>
+            <h3 className="text-[17px] font-extrabold text-foreground">{t("lobby.joinRoom")}</h3>
           </div>
-          <p className="text-[13px] text-muted-foreground/60">{t("welcome.startDesc")}</p>
+          <p className="text-[13px] text-muted-foreground leading-[1.7] mt-1 ps-10">{t("welcome.startDesc")}</p>
         </motion.div>
 
         <div className="space-y-3.5">
@@ -327,7 +327,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
               onChange={(e) => setJoinName(e.target.value)}
               maxLength={50}
               placeholder={t("lobby.yourName")}
-              className={`bg-card border-border text-foreground placeholder:text-muted-foreground text-base h-12 rounded-lg px-4 focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-colors ${isRTL ? "text-right" : "text-left"}`}
+              className={`bg-muted/20 border-border/90 text-foreground placeholder:text-muted-foreground/60 text-base h-12 rounded-[14px] px-[18px] focus:bg-card focus:border-primary/55 focus:ring-[3px] focus:ring-primary/25 transition-all ${isRTL ? "text-right" : "text-left"}`}
             />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="space-y-1.5">
@@ -341,7 +341,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
               onChange={(e) => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
               placeholder={t("lobby.roomCode")}
               maxLength={6}
-              className="bg-muted/20 border-border/20 text-foreground placeholder:text-muted-foreground/20 text-center text-2xl font-mono h-14 tracking-[0.4em] rounded-xl font-bold focus:border-primary/40 focus:ring-1 focus:ring-primary/20 transition-all"
+              className="bg-muted/20 border-border/90 text-foreground placeholder:text-muted-foreground/40 text-center text-2xl font-mono h-14 tracking-[0.4em] rounded-[14px] font-bold tabular-nums focus:bg-card focus:border-primary/55 focus:ring-[3px] focus:ring-primary/25 transition-all"
             />
           </motion.div>
         </div>
@@ -372,7 +372,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
       initial={{ opacity: 0, y: 30, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={card + " space-y-5"}
+      className={card + " space-y-[22px]"}
     >
       {secretAvatar}
       {/* Header with icon */}
@@ -383,19 +383,19 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
         className="space-y-1.5"
       >
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/15 to-secondary/15 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/15 to-secondary/15 shadow-[inset_0_0_0_1px_hsl(var(--primary)/0.14)] flex items-center justify-center">
             <Sparkles className="text-primary" size={16} />
           </div>
-          <h3 className="text-base font-bold text-foreground">{t("lobby.roomReady")}</h3>
+          <h3 className="text-[17px] font-extrabold text-foreground">{t("lobby.roomReady")}</h3>
         </div>
-        <p className="text-[13px] text-muted-foreground/60">{t("lobby.shareCode")}</p>
+        <p className="text-[13px] text-muted-foreground leading-[1.7] mt-1 ps-10">{t("lobby.shareCode")}</p>
       </motion.div>
 
       {/* Room Code Display */}
       <MotionButton variant="outline" aria-label={t("lobby.tapCopy")}
         whileHover={{ scale: 1.01 }}
         whileTap={{ scale: 0.99 }}
-        className="w-full h-auto block rounded-lg p-5 text-center border-border/40 bg-muted/15 hover:bg-muted/25 relative overflow-hidden group"
+        className="w-full h-auto block rounded-2xl px-5 pt-[22px] pb-[18px] text-center border-border/90 bg-muted/20 hover:bg-muted/35 hover:border-primary/35 shadow-[inset_0_1px_0_hsl(0_0%_100%/0.8)] relative overflow-hidden group"
         onClick={copyCode}
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.04),transparent_70%)] group-hover:opacity-100 opacity-0 transition-opacity" />
@@ -404,7 +404,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
             <CodeDigit key={i} char={char} index={i} />
           ))}
         </div>
-        <p className="text-muted-foreground text-xs mt-3 flex items-center justify-center gap-1.5 font-medium relative z-10">
+        <p className="text-muted-foreground text-[12.5px] mt-3.5 flex items-center justify-center gap-1.5 font-semibold relative z-10">
           {copied === "code" ? <><Check size={12} className="text-primary" /> <span className="text-primary">{t("lobby.codeCopied")}</span></> : <><Copy size={10} /> {t("lobby.tapCopy")}</>}
         </p>
       </MotionButton>
@@ -416,17 +416,17 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
         transition={{ delay: 0.3 }}
         whileTap={{ scale: 0.97 }}
         onClick={shareRoom}
-        className="w-full h-12 text-[13px] font-bold rounded-xl flex items-center justify-center gap-2 bg-gradient-accent text-primary-foreground shadow-[var(--shadow-accent)] hover:brightness-110 transition-all"
+        className="w-full h-[52px] text-sm font-extrabold rounded-[14px] flex items-center justify-center gap-2 bg-gradient-accent text-primary-foreground shadow-[var(--shadow-accent)] hover:brightness-105 hover:-translate-y-px hover:shadow-[0_10px_32px_-6px_hsl(var(--primary)/0.42)] transition-all"
       >
         {copied === "link" ? <><Check size={14} />{t("lobby.linkCopied")}</> : <><Share2 size={14} />{t("lobby.share")}</>}
       </MotionButton>
 
       {/* Players Area */}
-      <div className="border-y border-border/40 py-4">
+      <div className="border-y border-border/75 py-5">
         <div className="flex items-center justify-center gap-5">
           <div className="flex flex-col items-center gap-2">
             <Avatar name={playerName} lookupName={rawPlayerName} color="primary" delay={0.2} editable onChanged={refresh} />
-            <span className="text-sm font-semibold text-foreground max-w-[120px] text-center leading-tight">{playerName}</span>
+            <span className="text-sm font-bold text-foreground max-w-[120px] text-center leading-tight">{playerName}</span>
           </div>
 
           <motion.div
@@ -435,7 +435,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
             transition={{ delay: 0.4, duration: 0.4 }}
             className="flex flex-col items-center gap-1.5"
           >
-            <div className="w-10 h-[2px] bg-gradient-to-r from-primary/30 to-secondary/30 rounded-full" />
+            <div className="w-11 h-[2px] bg-gradient-to-r from-primary/30 to-secondary/30 rounded-full" />
             {!partnerName && <PulsingDots />}
             {partnerName && (
               <motion.div
@@ -458,7 +458,7 @@ const RoomLobby = ({ mode, roomCode, playerName, rawPlayerName, rawPartnerName, 
                 <WaitingAvatar key="waiting" delay={0.3} />
               )}
             </AnimatePresence>
-            <span className="text-sm font-semibold text-foreground/80 max-w-[120px] text-center leading-tight">
+            <span className="text-sm font-bold text-foreground/80 max-w-[120px] text-center leading-tight">
               {partnerName || t("lobby.waitingPartner")}
             </span>
           </div>
