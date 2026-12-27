@@ -19,7 +19,7 @@ function gatewayStatus(error: GatewayError): number {
 export async function requestLovableChat(options: AIChatOptions): Promise<Response> {
   try {
     const stream = await streamChatCompletion({
-      model: "google/gemini-3-flash-preview",
+      model: "google/gemini-3.1-flash-lite",
       ...(options.maxTokens === undefined ? {} : { max_tokens: options.maxTokens }),
       ...(options.temperature === undefined ? {} : { temperature: options.temperature }),
       ...(options.topP === undefined ? {} : { top_p: options.topP }),

@@ -14,8 +14,8 @@ const ok = () => new Response(JSON.stringify({ choices: [{ message: { content: "
 describe("AI provider failover", () => {
   it("uses Gemini first and keeps Lovable as the fallback", () => {
     expect(providers.map(provider => provider.name)).toEqual(["gemini", "lovable"]);
-    expect(providers[0].model).toBe("gemini-3-flash-preview");
-    expect(providers[1].model).toBe("google/gemini-3-flash-preview");
+    expect(providers[0].model).toBe("gemini-3.5-flash-lite");
+    expect(providers[1].model).toBe("google/gemini-3.1-flash-lite");
   });
 
   it("uses Lovable directly when no Gemini key is configured", () => {

@@ -46,7 +46,7 @@ export function configuredAIProviders(env: AIEnvironment = {
     providers.push({
       name: "gemini",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model: "gemini-3-flash-preview",
+      model: "gemini-3.5-flash-lite",
       key: env.GEMINI_API_KEY,
       extra: { reasoning_effort: "low" },
     });
@@ -56,7 +56,7 @@ export function configuredAIProviders(env: AIEnvironment = {
   providers.push({
     name: "lovable",
     url: "https://ai.gateway.lovable.dev/v1/chat/completions",
-    model: "google/gemini-3-flash-preview",
+    model: "google/gemini-3.1-flash-lite",
     key: "",
     extra: {},
   });
